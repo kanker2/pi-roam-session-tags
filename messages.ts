@@ -1,0 +1,41 @@
+import { tagsPlugin } from "./plugin.ts";
+
+/** The texts people read. */
+export const messages = tagsPlugin.messages({
+	en: {
+		open: "Tags…",
+		title: "Tags",
+		shared: "Everyone who can open this session sees its tags.",
+		readOnly: "You can see these tags. Only people who can edit the session change them.",
+		editNames: "Edit names",
+		cancel: "Cancel",
+		namesShared: "The names are shared by everyone. Leave one empty to use the colour's name.",
+		save: "Save",
+		notPresent: "You can't open this session.",
+		red: "Red",
+		orange: "Orange",
+		yellow: "Yellow",
+		green: "Green",
+		blue: "Blue",
+		purple: "Purple",
+		gray: "Gray",
+	},
+	es: {
+		open: "Etiquetas…",
+		title: "Etiquetas",
+		shared: "Todas las personas que pueden abrir esta sesión ven sus etiquetas.",
+		readOnly: "Puedes ver estas etiquetas. Solo las cambian quienes pueden editar la sesión.",
+		editNames: "Editar nombres",
+		cancel: "Cancelar",
+		namesShared: "Los nombres son comunes para todos. Deja uno vacío para usar el nombre del color.",
+		save: "Guardar",
+		notPresent: "No puedes abrir esta sesión.",
+		red: "Rojo",
+		orange: "Naranja",
+		yellow: "Amarillo",
+		green: "Verde",
+		blue: "Azul",
+		purple: "Morado",
+		gray: "Gris",
+	},
+});

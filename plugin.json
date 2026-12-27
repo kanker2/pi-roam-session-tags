@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "session.tags",
+	"version": "0.1.0",
+	"title": "Session tags",
+	"description": "Colour tags on sessions, shared by everyone who can open the session. Tagged sessions are grouped by colour in the Coding sidebar.",
+	"icon": "keep",
+	"requires": ["pi.coding", "pi.sessions", "pi.things"]
+}
