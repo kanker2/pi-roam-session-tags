@@ -30,6 +30,15 @@
 	--tag: oklch(62% 0 0);
 }
 
+/* A line parts the groups from the places and sessions below. */
+.groups {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+	padding-block-end: var(--semantic-dimension-space-gap-small);
+	border-block-end: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+}
+
 .group {
 	gap: 0;
 	padding-block-end: 0;

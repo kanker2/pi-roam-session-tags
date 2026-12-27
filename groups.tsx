@@ -68,13 +68,19 @@ function Groups({
 	useEffect(() => {
 		if (more !== undefined && loaded !== undefined) void overlap(more);
 	}, [more, loaded, overlap]);
+	const groups = TAGS.map((tag) => ({ tag, own: tagged.filter((row) => tagsOf.get(row.row)!.includes(tag)) })).filter(
+		({ own }) => own.length > 0,
+	);
 	const failure = list.kind === "failed" ? list.error : error;
 	return (
 		<>
-			{TAGS.map((tag) => {
-				const own = tagged.filter((row) => tagsOf.get(row.row)!.includes(tag));
-				return own.length === 0 ? null : <Group key={tag} model={model} name={nameOf(tag)} rows={own} tag={tag} />;
-			})}
+			{groups.length === 0 ? null : (
+				<div className={styles.groups} data-tag-groups="">
+					{groups.map(({ tag, own }) => (
+						<Group key={tag} model={model} name={nameOf(tag)} rows={own} tag={tag} />
+					))}
+				</div>
+			)}
 			<ErrorLine text={failure} />
 		</>
 	);
