@@ -2,8 +2,17 @@
 // status, its menu). Nothing shows while there are none.
 
 import { SideNavigation } from "@earendil-works/elanor-react";
-import type { SelectionRow, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { ErrorLine, useAction, useHeld, useHeldEach, useSelection } from "@earendil-works/pi-roam/v1/web";
+import { bool, type SelectionRow, type WorkspaceId } from "@earendil-works/pi-roam/v1";
+import {
+	ErrorLine,
+	KeyboardArrowDownIcon,
+	plugin,
+	useAction,
+	useHeld,
+	useHeldEach,
+	usePageSlot,
+	useSelection,
+} from "@earendil-works/pi-roam/v1/web";
 import { type RailModel, type RailRow, RailRowView } from "@earendil-works/pi-roam/v1/web/coding";
 import { memo, useEffect, useId, useMemo } from "react";
 import { AllSessions, SessionTags, type Tag, type TaggedSession, TagIndex, TAGS } from "./contract.ts";
@@ -12,6 +21,12 @@ import { tagsPlugin } from "./plugin.ts";
 import styles from "./tags.module.css";
 
 type SessionRow = SelectionRow<WorkspaceId>;
+/** Whether each tag's group is folded: each person's own choice, kept on their device. */
+const Folded = plugin("session.tags").pageSlot<boolean>("folded", {
+	initial: false,
+	stored: { version: 1, schema: bool() },
+});
+
 const SESSIONS_READ = ["sessions"] as const;
 
 type GroupsProps = { readonly root: WorkspaceId; readonly model: RailModel };
@@ -77,18 +92,33 @@ function Group({
 	readonly model: RailModel;
 }) {
 	const label = useId();
+	const [folded, setFolded] = usePageSlot(Folded, tag);
 	return (
 		<SideNavigation.Root aria-labelledby={label} data-tag-group={tag}>
 			<SideNavigation.Group aria-labelledby={label} className={styles.group} role="group">
 				<SideNavigation.GroupLabel className={styles.label} id={label}>
-					<TagDot tag={tag} />
-					{name}
+					<button
+						aria-expanded={!folded}
+						className={styles.fold}
+						data-tag-fold={tag}
+						onClick={() => setFolded(!folded)}
+						type="button"
+					>
+						<TagDot tag={tag} />
+						<span className={styles.name}>{name}</span>
+						{folded ? <span className={styles.count}>{rows.length}</span> : null}
+						<span aria-hidden="true" className={styles.chevron}>
+							<KeyboardArrowDownIcon />
+						</span>
+					</button>
 				</SideNavigation.GroupLabel>
-				<SideNavigation.List>
-					{rows.map((row) => (
-						<SessionItem key={row.row} model={model} row={row} />
-					))}
-				</SideNavigation.List>
+				{folded ? null : (
+					<SideNavigation.List>
+						{rows.map((row) => (
+							<SessionItem key={row.row} model={model} row={row} />
+						))}
+					</SideNavigation.List>
+				)}
 			</SideNavigation.Group>
 		</SideNavigation.Root>
 	);

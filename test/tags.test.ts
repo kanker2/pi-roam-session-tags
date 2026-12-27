@@ -117,12 +117,24 @@ it("tags from the row's menu and groups for both people", { skip: BROWSER_SKIP }
 	const row = `[data-tag-group="yellow"] [data-coding-row="${old}"]`;
 	await b.wait(`document.querySelector('${row}')`);
 
+	// A folded group keeps its label, also after a reload.
+	await b.evaluate(`document.querySelector('[data-tag-fold="yellow"]').click()`);
+	await b.wait(`!document.querySelector('${row}') && document.querySelector('[data-tag-fold="yellow"]').ariaExpanded === 'false'`);
+	if (process.env.TAGS_SHOTS) await b.screenshot(join(process.env.TAGS_SHOTS, "folded.png"));
+	await b.reload();
+	await b.wait(`document.querySelector('[data-tag-fold="yellow"]')?.ariaExpanded === 'false'`);
+	assert.equal(await b.evaluate(`document.querySelector('${row}') === null`), true);
+	await b.evaluate(`document.querySelector('[data-tag-fold="yellow"]').click()`);
+	await b.wait(`document.querySelector('${row}')`);
+
 	// The menu's item opens the sheet; a switch there reaches the other person.
 	await b.evaluate(
 		`document.querySelector('${row}').dispatchEvent(new MouseEvent('contextmenu', {bubbles: true, cancelable: true, clientX: 60, clientY: 200, button: 2}))`,
 	);
 	const item = `[...document.querySelectorAll('[role=menuitem]')].find((el) => el.textContent.includes('Tags…'))`;
 	await b.wait(item);
+	assert.ok(await b.evaluate(`(${item}).querySelector('svg') !== null`), "the item has its icon");
+	if (process.env.TAGS_SHOTS) await b.screenshot(join(process.env.TAGS_SHOTS, "menu.png"));
 	await b.evaluate(`(${item}).click()`);
 	await b.wait(`document.querySelector('[data-tag-switch="blue"]')`);
 	await b.settled("[data-tags-sheet]");

@@ -35,14 +35,51 @@
 	padding-block-end: 0;
 }
 
-/* Starts and ends where the sidebar's own labels do. */
 .label {
+	padding: 0;
+	color: var(--semantic-color-text-secondary);
+}
+
+/* The whole label folds its group. It starts and ends where the sidebar's own rows do. */
+.fold {
 	display: flex;
 	align-items: center;
 	gap: var(--semantic-dimension-space-gap-small);
+	inline-size: 100%;
 	min-block-size: var(--semantic-dimension-size-medium);
+	padding: 0;
 	padding-inline: var(--rail-row-start) var(--rail-row-end);
-	color: var(--semantic-color-text-secondary);
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+.name {
+	flex: 1;
+	min-inline-size: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.count {
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.chevron {
+	display: flex;
+}
+.fold[aria-expanded="false"] .chevron {
+	transform: rotate(-90deg);
+}
+
+@media (width < 48rem) {
+	.fold {
+		min-block-size: var(--semantic-dimension-size-large);
+	}
 }
 
 .sheet {

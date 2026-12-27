@@ -4,6 +4,7 @@ import { CodingRailActions, CodingRailSections, type RailAction } from "@earendi
 import { modalRouteView, openModalRoute } from "@earendil-works/pi-roam/v1/web/kit";
 import { TagGroups } from "./groups.tsx";
 import { messages } from "./messages.ts";
+import { TagIcon } from "./parts.tsx";
 import { tagsPlugin } from "./plugin.ts";
 import { sheetRoute, TagsModal, TagsSheet } from "./sheet.tsx";
 
@@ -11,6 +12,7 @@ const OPEN_TAGS: RailAction = {
 	id: tagsPlugin.id("open"),
 	title: messages.message("open"),
 	order: 70,
+	icon: TagIcon,
 	appliesTo: (row) => row.kind === "workspace" && row.workspaceKind === SessionWorkspace.name,
 	run: async (row) => openModalRoute(TagsModal, [row.workspace]),
 };

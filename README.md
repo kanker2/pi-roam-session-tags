@@ -7,7 +7,7 @@ everyone who can open the session sees the same tags, and changes show for all o
 
 - Open a session's menu in the Coding sidebar and select **Tags…**. Turn each colour on or off.
 - Tagged sessions also show in the sidebar in one group per tag, above the places. A session with two tags is in both
-  groups.
+  groups. Select a group's name to fold or unfold it: each person's choice, kept on their device.
 - An owner can give each tag a name: **Tags… → Edit names**. The names are the same for everyone.
 
 ## Who can do what
