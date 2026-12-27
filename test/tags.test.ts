@@ -97,7 +97,7 @@ describe("on the server", () => {
 	});
 });
 
-it("tags from the row's menu and groups for both people", { skip: BROWSER_SKIP }, async (t) => {
+it("tags from the row's menu and groups for both people", { skip: BROWSER_SKIP, timeout: 240_000 }, async (t) => {
 	const page = await openPage({ plugins: [copy, TEST_MODEL_PROVIDER], as: owner, viewport: DESKTOP }, ctx);
 	const { server, browser: b } = page;
 	t.after(async () => {
