@@ -21,9 +21,9 @@ import { tagsPlugin } from "./plugin.ts";
 import styles from "./tags.module.css";
 
 type SessionRow = SelectionRow<WorkspaceId>;
-/** Whether each tag's group is folded: each person's own choice, kept on their device. */
+/** Whether each tag's group is folded, as it is until opened: each person's own choice, kept on their device. */
 const Folded = plugin("session.tags").pageSlot<boolean>("folded", {
-	initial: false,
+	initial: true,
 	stored: { version: 1, schema: bool() },
 });
 

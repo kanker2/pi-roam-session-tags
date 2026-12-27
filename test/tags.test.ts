@@ -115,16 +115,12 @@ it("tags from the row's menu and groups for both people", { skip: BROWSER_SKIP, 
 	await page.open(`/w/${pi}/${old}`);
 	await theirs.setTag!({ tag: "yellow", on: true }, ctx);
 	const row = `[data-tag-group="yellow"] [data-coding-row="${old}"]`;
-	await b.wait(`document.querySelector('${row}')`);
-
-	// A folded group keeps its label, also after a reload.
-	await b.evaluate(`document.querySelector('[data-tag-fold="yellow"]').click()`);
-	await b.wait(`!document.querySelector('${row}') && document.querySelector('[data-tag-fold="yellow"]').ariaExpanded === 'false'`);
-	if (process.env.TAGS_SHOTS) await b.screenshot(join(process.env.TAGS_SHOTS, "folded.png"));
-	await b.reload();
+	// A group starts folded; once opened it stays so, also after a reload.
 	await b.wait(`document.querySelector('[data-tag-fold="yellow"]')?.ariaExpanded === 'false'`);
 	assert.equal(await b.evaluate(`document.querySelector('${row}') === null`), true);
 	await b.evaluate(`document.querySelector('[data-tag-fold="yellow"]').click()`);
+	await b.wait(`document.querySelector('${row}')`);
+	await b.reload();
 	await b.wait(`document.querySelector('${row}')`);
 
 	// The menu's item opens the sheet; a switch there reaches the other person.
@@ -141,7 +137,7 @@ it("tags from the row's menu and groups for both people", { skip: BROWSER_SKIP, 
 	if (process.env.TAGS_SHOTS) await b.screenshot(join(process.env.TAGS_SHOTS, "sheet.png"));
 	await b.evaluate(`document.querySelector('[data-tag-switch="blue"]').click()`);
 	await until(theirs.tags, (tags) => tags.join() === "yellow,blue", ctx);
-	await b.wait(`document.querySelector('[data-tag-group="blue"] [data-coding-row="${old}"]')`);
+	await b.wait(`document.querySelector('[data-tag-fold="blue"]')?.ariaExpanded === 'false'`);
 	await b.evaluate(`document.querySelector('[data-tag-switch="yellow"]').click()`);
 	await b.wait(`!document.querySelector('[data-tag-group="yellow"]')`);
 
